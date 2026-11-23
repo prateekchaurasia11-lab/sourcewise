@@ -1,0 +1,82 @@
+{
+  "scope": "Tuning controls only, not held-out accuracy",
+  "normalization": "symmetric-text-v2",
+  "results": [
+    {
+      "id": "original-0",
+      "label": "original",
+      "coverage": 0.0,
+      "false_positive": false
+    },
+    {
+      "id": "original-1",
+      "label": "original",
+      "coverage": 0.0,
+      "false_positive": false
+    },
+    {
+      "id": "original-2",
+      "label": "original",
+      "coverage": 0.0,
+      "false_positive": false
+    },
+    {
+      "id": "original-3",
+      "label": "original",
+      "coverage": 0.0,
+      "false_positive": false
+    },
+    {
+      "id": "quoted-0",
+      "label": "quoted_and_cited",
+      "raw_coverage": 51.43,
+      "adjusted_coverage": 0.0,
+      "false_positive": false
+    },
+    {
+      "id": "quoted-1",
+      "label": "quoted_and_cited",
+      "raw_coverage": 46.88,
+      "adjusted_coverage": 0.0,
+      "false_positive": false
+    },
+    {
+      "id": "quoted-2",
+      "label": "quoted_and_cited",
+      "raw_coverage": 51.43,
+      "adjusted_coverage": 0.0,
+      "false_positive": false
+    },
+    {
+      "id": "quoted-3",
+      "label": "quoted_and_cited",
+      "raw_coverage": 52.78,
+      "adjusted_coverage": 0.0,
+      "false_positive": false
+    },
+    {
+      "id": "paraphrase-0",
+      "label": "synthetic_light_edits",
+      "coverage": 0.0,
+      "detected": false
+    },
+    {
+      "id": "paraphrase-1",
+      "label": "synthetic_light_edits",
+      "coverage": 0.0,
+      "detected": false
+    },
+    {
+      "id": "paraphrase-2",
+      "label": "synthetic_light_edits",
+      "coverage": 0.0,
+      "detected": false
+    },
+    {
+      "id": "paraphrase-3",
+      "label": "synthetic_light_edits",
+      "coverage": 0.0,
+      "detected": false
+    }
+  ]
+}

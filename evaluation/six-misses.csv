@@ -1,0 +1,7 @@
+id,url,source_type,language,paywall_evidence,pdf,tiny_site,index_status,observed_problem
+wikipedia-Photosynthesis,https://en.wikipedia.org/wiki/Photosynthesis,HTML encyclopedia article,English,none observed; text retrieved during ground-truth preparation,false,false,unknown; not inferable from query miss,not returned by the tested passage queries
+wikipedia-Quantum_computing,https://en.wikipedia.org/wiki/Quantum_computing,HTML encyclopedia article,English,none observed; text retrieved during ground-truth preparation,false,false,unknown; not inferable from query miss,not returned by the tested passage queries
+wikipedia-Machine_learning,https://en.wikipedia.org/wiki/Machine_learning,HTML encyclopedia article,English,none observed; text retrieved during ground-truth preparation,false,false,unknown; not inferable from query miss,not returned by the tested passage queries
+blog-rlhf,https://huggingface.co/blog/rlhf,HTML technical blog,English,none observed; text retrieved during ground-truth preparation,false,false,unknown; not inferable from query miss,not returned by the tested passage queries
+blog-lora,https://huggingface.co/blog/lora,HTML technical blog,English,none observed; text retrieved during ground-truth preparation,false,false,unknown; not inferable from query miss,not returned by the tested passage queries
+blog-peft,https://huggingface.co/blog/peft,HTML technical blog,English,none observed; text retrieved during ground-truth preparation,false,false,unknown; not inferable from query miss,not returned by the tested passage queries

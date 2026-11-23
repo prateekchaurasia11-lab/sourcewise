@@ -1,0 +1,494 @@
+{
+  "created_at": "2026-11-23T12:30:08.151249+00:00",
+  "mode": "Tavily-only",
+  "limitations": [
+    "Small convenience sample; not population recall or production precision.",
+    "Ground truth was obtained by URL lookup with Tavily: selection favors provider-retrievable pages.",
+    "Offline controls isolate verification; separate live controls include incomplete searches. Completed live controls can still have partial coverage.",
+    "Original controls are newly authored synthetic sentences; absence from the entire web is not proven.",
+    "Light-edit controls are synthetic edits, not a validated semantic paraphrase benchmark.",
+    "No independent exact-phrase engine baseline was tested; these numbers cannot establish provider superiority."
+  ],
+  "metrics": {
+    "wikipedia": {
+      "planned": 8,
+      "ground_truth_available": 8,
+      "source_discovery": 3,
+      "source_text_retrieved": 3,
+      "source_match_verified": 1,
+      "source_discovery_recall": 0.375,
+      "retrieval_given_discovery": 1.0,
+      "verification_given_retrieval": 0.333
+    },
+    "arxiv": {
+      "planned": 6,
+      "ground_truth_available": 6,
+      "source_discovery": 4,
+      "source_text_retrieved": 4,
+      "source_match_verified": 4,
+      "source_discovery_recall": 0.667,
+      "retrieval_given_discovery": 1.0,
+      "verification_given_retrieval": 1.0
+    },
+    "blog": {
+      "planned": 6,
+      "ground_truth_available": 6,
+      "source_discovery": 3,
+      "source_text_retrieved": 3,
+      "source_match_verified": 3,
+      "source_discovery_recall": 0.5,
+      "retrieval_given_discovery": 1.0,
+      "verification_given_retrieval": 1.0
+    },
+    "all": {
+      "planned": 20,
+      "ground_truth_available": 20,
+      "source_discovery": 10,
+      "source_text_retrieved": 10,
+      "source_match_verified": 8,
+      "source_discovery_recall": 0.5,
+      "retrieval_given_discovery": 1.0,
+      "verification_given_retrieval": 0.8
+    }
+  },
+  "original_control_false_positive_rate": 0.0,
+  "quoted_control_adjusted_false_positive_rate": 0.0,
+  "controls": [
+    {
+      "id": "original-0",
+      "label": "original",
+      "coverage": 0.0,
+      "false_positive": false
+    },
+    {
+      "id": "original-1",
+      "label": "original",
+      "coverage": 0.0,
+      "false_positive": false
+    },
+    {
+      "id": "original-2",
+      "label": "original",
+      "coverage": 0.0,
+      "false_positive": false
+    },
+    {
+      "id": "original-3",
+      "label": "original",
+      "coverage": 0.0,
+      "false_positive": false
+    },
+    {
+      "id": "quoted-0",
+      "label": "quoted_and_cited",
+      "raw_coverage": 51.43,
+      "adjusted_coverage": 0.0,
+      "false_positive": false
+    },
+    {
+      "id": "quoted-1",
+      "label": "quoted_and_cited",
+      "raw_coverage": 46.88,
+      "adjusted_coverage": 0.0,
+      "false_positive": false
+    },
+    {
+      "id": "quoted-2",
+      "label": "quoted_and_cited",
+      "raw_coverage": 51.43,
+      "adjusted_coverage": 0.0,
+      "false_positive": false
+    },
+    {
+      "id": "quoted-3",
+      "label": "quoted_and_cited",
+      "raw_coverage": 52.78,
+      "adjusted_coverage": 0.0,
+      "false_positive": false
+    },
+    {
+      "id": "paraphrase-0",
+      "label": "synthetic_light_edits",
+      "coverage": 0.0,
+      "detected": false
+    },
+    {
+      "id": "paraphrase-1",
+      "label": "synthetic_light_edits",
+      "coverage": 0.0,
+      "detected": false
+    },
+    {
+      "id": "paraphrase-2",
+      "label": "synthetic_light_edits",
+      "coverage": 0.0,
+      "detected": false
+    },
+    {
+      "id": "paraphrase-3",
+      "label": "synthetic_light_edits",
+      "coverage": 0.0,
+      "detected": false
+    }
+  ],
+  "live_controls": [
+    {
+      "label": "original",
+      "status": "completed",
+      "coverage": 0.0,
+      "any_verified_match": false,
+      "false_positive": false,
+      "partial": true
+    },
+    {
+      "label": "original",
+      "status": "completed",
+      "coverage": 0.0,
+      "any_verified_match": false,
+      "false_positive": false,
+      "partial": true
+    },
+    {
+      "label": "original",
+      "status": "completed",
+      "coverage": 0.0,
+      "any_verified_match": false,
+      "false_positive": false,
+      "partial": false
+    },
+    {
+      "label": "original",
+      "status": "completed",
+      "coverage": 0.0,
+      "any_verified_match": false,
+      "false_positive": false,
+      "partial": true
+    },
+    {
+      "label": "quoted_and_cited",
+      "status": "completed",
+      "coverage": 0.0,
+      "any_verified_match": false,
+      "false_positive": false,
+      "partial": true
+    },
+    {
+      "label": "quoted_and_cited",
+      "status": "completed",
+      "coverage": 0.0,
+      "any_verified_match": false,
+      "false_positive": false,
+      "partial": true
+    },
+    {
+      "label": "quoted_and_cited",
+      "status": "completed",
+      "coverage": 0.0,
+      "any_verified_match": false,
+      "false_positive": false,
+      "partial": true
+    },
+    {
+      "label": "quoted_and_cited",
+      "status": "completed",
+      "coverage": 0.0,
+      "any_verified_match": false,
+      "false_positive": false,
+      "partial": true
+    },
+    {
+      "label": "synthetic_light_edits",
+      "status": "completed",
+      "coverage": 0.0,
+      "any_verified_match": false,
+      "false_positive": null,
+      "partial": true
+    },
+    {
+      "label": "synthetic_light_edits",
+      "status": "completed",
+      "coverage": 0.0,
+      "any_verified_match": false,
+      "false_positive": null,
+      "partial": true
+    },
+    {
+      "label": "synthetic_light_edits",
+      "status": "completed",
+      "coverage": 0.0,
+      "any_verified_match": false,
+      "false_positive": null,
+      "partial": true
+    },
+    {
+      "label": "synthetic_light_edits",
+      "status": "completed",
+      "coverage": 0.0,
+      "any_verified_match": false,
+      "false_positive": null,
+      "partial": true
+    }
+  ],
+  "results": [
+    {
+      "id": "wikipedia-Scramjet",
+      "category": "wikipedia",
+      "label": "copied",
+      "source_url": "https://en.wikipedia.org/wiki/Scramjet",
+      "retrieved_at": "2026-11-23T12:21:46.916092+00:00",
+      "discovered": true,
+      "retrieved": true,
+      "verified": true,
+      "any_source_coverage": 100.0,
+      "partial": true,
+      "seconds": 5.23
+    },
+    {
+      "id": "wikipedia-Photosynthesis",
+      "category": "wikipedia",
+      "label": "copied",
+      "source_url": "https://en.wikipedia.org/wiki/Photosynthesis",
+      "retrieved_at": "2026-11-23T12:21:49.910395+00:00",
+      "discovered": false,
+      "retrieved": false,
+      "verified": false,
+      "any_source_coverage": 0.0,
+      "partial": true,
+      "seconds": 4.83
+    },
+    {
+      "id": "wikipedia-Black_hole",
+      "category": "wikipedia",
+      "label": "copied",
+      "source_url": "https://en.wikipedia.org/wiki/Black_hole",
+      "retrieved_at": "2026-11-23T12:21:50.852685+00:00",
+      "discovered": true,
+      "retrieved": true,
+      "verified": false,
+      "any_source_coverage": 0.0,
+      "partial": true,
+      "seconds": 5.44
+    },
+    {
+      "id": "wikipedia-Quantum_computing",
+      "category": "wikipedia",
+      "label": "copied",
+      "source_url": "https://en.wikipedia.org/wiki/Quantum_computing",
+      "retrieved_at": "2026-11-23T12:21:53.774242+00:00",
+      "discovered": false,
+      "retrieved": false,
+      "verified": false,
+      "any_source_coverage": 0.0,
+      "partial": false,
+      "seconds": 4.75
+    },
+    {
+      "id": "wikipedia-Plate_tectonics",
+      "category": "wikipedia",
+      "label": "copied",
+      "source_url": "https://en.wikipedia.org/wiki/Plate_tectonics",
+      "retrieved_at": "2026-11-23T12:21:57.679817+00:00",
+      "discovered": false,
+      "retrieved": false,
+      "verified": false,
+      "any_source_coverage": 0.0,
+      "partial": true,
+      "seconds": 4.78
+    },
+    {
+      "id": "wikipedia-Machine_learning",
+      "category": "wikipedia",
+      "label": "copied",
+      "source_url": "https://en.wikipedia.org/wiki/Machine_learning",
+      "retrieved_at": "2026-11-23T12:22:00.666116+00:00",
+      "discovered": false,
+      "retrieved": false,
+      "verified": false,
+      "any_source_coverage": 0.0,
+      "partial": true,
+      "seconds": 4.84
+    },
+    {
+      "id": "wikipedia-Water_cycle",
+      "category": "wikipedia",
+      "label": "copied",
+      "source_url": "https://en.wikipedia.org/wiki/Water_cycle",
+      "retrieved_at": "2026-11-23T12:22:01.610720+00:00",
+      "discovered": false,
+      "retrieved": false,
+      "verified": false,
+      "any_source_coverage": 0.0,
+      "partial": false,
+      "seconds": 4.41
+    },
+    {
+      "category": "wikipedia",
+      "source_url": "https://en.wikipedia.org/wiki/India",
+      "id": "wikipedia-India",
+      "label": "copied",
+      "retrieved_at": "2026-11-23",
+      "discovered": true,
+      "retrieved": true,
+      "verified": false,
+      "any_source_coverage": 100.0,
+      "partial": true,
+      "seconds": 5.39
+    },
+    {
+      "id": "arxiv-1706.03762",
+      "category": "arxiv",
+      "label": "copied",
+      "source_url": "https://arxiv.org/abs/1706.03762",
+      "retrieved_at": "2026-11-23T12:22:06.315094+00:00",
+      "discovered": true,
+      "retrieved": true,
+      "verified": true,
+      "any_source_coverage": 100.0,
+      "partial": false,
+      "seconds": 5.78
+    },
+    {
+      "id": "arxiv-1512.03385",
+      "category": "arxiv",
+      "label": "copied",
+      "source_url": "https://arxiv.org/abs/1512.03385",
+      "retrieved_at": "2026-11-23T12:22:07.486771+00:00",
+      "discovered": false,
+      "retrieved": false,
+      "verified": false,
+      "any_source_coverage": 0.0,
+      "partial": true,
+      "seconds": 4.05
+    },
+    {
+      "id": "arxiv-1406.2661",
+      "category": "arxiv",
+      "label": "copied",
+      "source_url": "https://arxiv.org/abs/1406.2661",
+      "retrieved_at": "2026-11-23T12:22:15.511523+00:00",
+      "discovered": true,
+      "retrieved": true,
+      "verified": true,
+      "any_source_coverage": 100.0,
+      "partial": true,
+      "seconds": 9.5
+    },
+    {
+      "id": "arxiv-1810.04805",
+      "category": "arxiv",
+      "label": "copied",
+      "source_url": "https://arxiv.org/abs/1810.04805",
+      "retrieved_at": "2026-11-23T12:22:18.716980+00:00",
+      "discovered": true,
+      "retrieved": true,
+      "verified": true,
+      "any_source_coverage": 100.0,
+      "partial": false,
+      "seconds": 6.31
+    },
+    {
+      "id": "arxiv-2005.14165",
+      "category": "arxiv",
+      "label": "copied",
+      "source_url": "https://arxiv.org/abs/2005.14165",
+      "retrieved_at": "2026-11-23T12:22:20.386605+00:00",
+      "discovered": true,
+      "retrieved": true,
+      "verified": true,
+      "any_source_coverage": 100.0,
+      "partial": true,
+      "seconds": 13.28
+    },
+    {
+      "id": "arxiv-1312.6114",
+      "category": "arxiv",
+      "label": "copied",
+      "source_url": "https://arxiv.org/abs/1312.6114",
+      "retrieved_at": "2026-11-23T12:22:23.545212+00:00",
+      "discovered": false,
+      "retrieved": false,
+      "verified": false,
+      "any_source_coverage": 0.0,
+      "partial": true,
+      "seconds": 16.94
+    },
+    {
+      "id": "blog-bert-101",
+      "category": "blog",
+      "label": "copied",
+      "source_url": "https://huggingface.co/blog/bert-101",
+      "retrieved_at": "2026-11-23T12:22:24.725914+00:00",
+      "discovered": true,
+      "retrieved": true,
+      "verified": true,
+      "any_source_coverage": 100.0,
+      "partial": false,
+      "seconds": 8.56
+    },
+    {
+      "id": "blog-rlhf",
+      "category": "blog",
+      "label": "copied",
+      "source_url": "https://huggingface.co/blog/rlhf",
+      "retrieved_at": "2026-11-23T12:22:30.371714+00:00",
+      "discovered": false,
+      "retrieved": false,
+      "verified": false,
+      "any_source_coverage": 0.0,
+      "partial": true,
+      "seconds": 5.27
+    },
+    {
+      "id": "blog-lora",
+      "category": "blog",
+      "label": "copied",
+      "source_url": "https://huggingface.co/blog/lora",
+      "retrieved_at": "2026-11-23T12:22:28.293261+00:00",
+      "discovered": false,
+      "retrieved": false,
+      "verified": false,
+      "any_source_coverage": 0.0,
+      "partial": false,
+      "seconds": 5.28
+    },
+    {
+      "id": "blog-peft",
+      "category": "blog",
+      "label": "copied",
+      "source_url": "https://huggingface.co/blog/peft",
+      "retrieved_at": "2026-11-23T12:22:29.751394+00:00",
+      "discovered": false,
+      "retrieved": false,
+      "verified": false,
+      "any_source_coverage": 0.0,
+      "partial": true,
+      "seconds": 6.55
+    },
+    {
+      "id": "blog-annotated-diffusion",
+      "category": "blog",
+      "label": "copied",
+      "source_url": "https://huggingface.co/blog/annotated-diffusion",
+      "retrieved_at": "2026-11-23T12:22:33.648153+00:00",
+      "discovered": true,
+      "retrieved": true,
+      "verified": true,
+      "any_source_coverage": 100.0,
+      "partial": true,
+      "seconds": 4.83
+    },
+    {
+      "id": "blog-how-to-generate",
+      "category": "blog",
+      "label": "copied",
+      "source_url": "https://huggingface.co/blog/how-to-generate",
+      "retrieved_at": "2026-11-23T12:22:35.282121+00:00",
+      "discovered": true,
+      "retrieved": true,
+      "verified": true,
+      "any_source_coverage": 100.0,
+      "partial": true,
+      "seconds": 5.28
+    }
+  ]
+}

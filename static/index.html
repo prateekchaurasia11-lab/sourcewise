@@ -1,0 +1,254 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="color-scheme" content="light" />
+    <title>Sourcewise — Document comparison</title>
+    <link rel="stylesheet" href="/style.css" />
+    <script type="module" src="/app.js"></script>
+  </head>
+  <body>
+    <a class="skip" href="#workspace">Skip to document</a>
+    <header class="topbar">
+      <a class="brand" href="/" aria-label="Sourcewise home"
+        ><svg viewBox="0 0 32 32" aria-hidden="true">
+          <path d="M7 5h12l6 6v16H7zM19 5v7h6M11 17h10M11 22h7" /></svg
+        >Sourcewise</a
+      ><span class="local"
+        ><span></span><span id="workspace-label">Local workspace</span></span
+      >
+    </header>
+    <main>
+      <div class="intro">
+        <h1>Check similarity<br />across the web.</h1>
+        <p>
+          Upload your document or paste text.<br />We find online sources and
+          verify matching passages.
+        </p>
+      </div>
+      <div class="layout">
+        <aside class="rail">
+          <form id="check-form">
+            <fieldset id="inputs">
+              <legend class="sr-only">Document comparison</legend>
+              <section class="form-section">
+                <h2>Your document</h2>
+                <div class="input-choice">
+                  <label
+                    ><input
+                      id="mode-file"
+                      type="radio"
+                      name="input-mode"
+                      value="file"
+                      checked
+                    />Upload file</label
+                  ><label
+                    ><input
+                      id="mode-text"
+                      type="radio"
+                      name="input-mode"
+                      value="text"
+                    />Paste text</label
+                  >
+                </div>
+                <div id="file-panel">
+                  <label class="filebox" for="target"
+                    ><svg viewBox="0 0 24 24" aria-hidden="true">
+                      <path d="M12 16V4m-4 4 4-4 4 4M4 15v5h16v-5" /></svg
+                    ><strong id="target-name">Choose a document</strong
+                    ><span>PDF, DOCX or TXT · up to 10 MiB</span
+                    ><input
+                      id="target"
+                      name="target"
+                      type="file"
+                      accept=".pdf,.docx,.txt"
+                  /></label>
+                </div>
+                <div id="text-panel" hidden>
+                  <label for="document-text" class="help">Text to check</label
+                  ><textarea
+                    id="document-text"
+                    maxlength="600000"
+                    rows="10"
+                    placeholder="Paste at least eight words here…"
+                  ></textarea>
+                </div>
+              </section>
+              <section class="form-section">
+                <h2>Automatic source discovery</h2>
+                <p class="help">
+                  The app searches for passages from your document and compares
+                  them with extracted web-page text. No source uploads needed.
+                </p>
+                <p class="help">
+                  Quotes and references stay visible in evidence. You can
+                  exclude them from the score below.
+                </p>
+              </section>
+              <section class="form-section">
+                <h2>Score settings</h2>
+                <label class="check"
+                  ><input id="exclude-quotes" type="checkbox" />Exclude quoted
+                  text from score</label
+                ><label class="check"
+                  ><input id="exclude-bibliography" type="checkbox" />Exclude
+                  bibliography from score</label
+                >
+                <p class="help">
+                  Exclusions are detected automatically and may need review. All
+                  verified matches remain visible.
+                </p>
+              </section>
+              <section class="form-section">
+                <h2>Search connection</h2>
+                <div id="access-section" hidden>
+                  <label for="access-code" class="help"
+                    >Private backend access code</label
+                  >
+                  <input
+                    id="access-code"
+                    type="password"
+                    autocomplete="off"
+                    spellcheck="false"
+                    placeholder="Enter your access code"
+                  />
+                  <p class="help">
+                    Required by the hosted Python backend. Kept in this tab
+                    only.
+                  </p>
+                </div>
+                <label for="api-key" class="help">Tavily API key</label
+                ><input
+                  id="api-key"
+                  type="password"
+                  autocomplete="off"
+                  spellcheck="false"
+                  placeholder="Paste your Tavily key"
+                />
+                <p id="key-status" class="help">
+                  Optional for academic searches. A Tavily connection adds
+                  general web discovery. Keys entered here stay in this tab, not
+                  on disk.
+                </p>
+                <a
+                  class="setup-link"
+                  href="https://app.tavily.com/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  >Get a free Tavily API key ↗</a
+                >
+                <p class="help">
+                  Free plan: 1,000 credits/month, no card. Up to 20 basic Tavily
+                  searches per check, plus academic API lookups. A scan has a
+                  60-second processing budget. Leave pay-as-you-go off.
+                </p>
+              </section>
+              <button id="analyze" class="primary" type="submit">
+                Check similarity <span aria-hidden="true">→</span>
+              </button>
+            </fieldset>
+          </form>
+          <button class="example" id="example" type="button">
+            Load sample text
+          </button>
+          <p class="privacy">
+            Short excerpts, not the full document, are sent to Tavily and
+            enabled academic APIs. This app does not save uploaded documents.
+            Provider responses may be cached briefly in memory.
+            <a href="/privacy" target="_blank" rel="noopener"
+              >Privacy and provider retention</a
+            >.
+          </p>
+        </aside>
+        <section
+          class="workspace"
+          id="workspace"
+          aria-label="Document review"
+          tabindex="-1"
+        >
+          <div class="workspace-bar">
+            <h2>Document review</h2>
+            <div class="exports">
+              <button id="export-json" disabled>Export JSON</button
+              ><button id="export-html" disabled>Download report</button>
+            </div>
+          </div>
+          <p id="status" role="status" aria-live="polite">
+            Add a document or paste text to begin.
+          </p>
+          <div id="error" class="error" role="alert" hidden></div>
+          <div id="empty" class="empty">
+            <svg viewBox="0 0 64 64" aria-hidden="true">
+              <path
+                d="M14 8h24l12 12v36H14zM38 8v13h12M22 30h20M22 38h20M22 46h12"
+              />
+            </svg>
+            <h3>Your document. The web as a reference.</h3>
+            <p>
+              Upload a document or paste text, then check similarity.<br />We
+              discover sources automatically and highlight verified matches.
+            </p>
+            <span>Source URLs and paired evidence with every result</span>
+          </div>
+          <section
+            id="coverage-panel"
+            class="coverage-panel"
+            aria-label="Sources checked"
+            hidden
+          >
+            <h3>Sources checked</h3>
+            <p id="coverage-note" class="help"></p>
+            <dl id="coverage-counts"></dl>
+            <details id="unverified-section" hidden>
+              <summary>Unverified source leads</summary>
+              <div id="unverified-leads"></div>
+            </details>
+          </section>
+          <div id="results" hidden>
+            <div class="summary">
+              <div>
+                <strong id="score"></strong><span> matching text</span>
+                <p id="word-count"></p>
+                <p id="score-accounting"></p>
+              </div>
+              <p id="search-scope"></p>
+            </div>
+            <div class="review-grid">
+              <div>
+                <div class="reader-tools">
+                  <label for="page"
+                    >Page
+                    <select id="page"></select></label
+                  ><span id="document-name"></span>
+                </div>
+                <article
+                  id="paper"
+                  class="paper"
+                  aria-label="Extracted document text"
+                ></article>
+                <p class="reader-note">
+                  Highlights include verified quotations and bibliography even
+                  when excluded from the score. A low score does not prove
+                  originality. Original PDF formatting may differ.
+                </p>
+              </div>
+              <aside class="evidence">
+                <h3>Checked sources</h3>
+                <div id="matching-sources"></div>
+                <h3 id="passage-heading">Passage evidence</h3>
+                <div id="passages"></div>
+              </aside>
+            </div>
+          </div>
+        </section>
+      </div>
+      <footer>
+        <span>Sourcewise · Document comparison</span
+        ><span
+          >Source matching only · AI authorship analysis is not included</span
+        >
+      </footer>
+    </main>
+  </body>
+</html>

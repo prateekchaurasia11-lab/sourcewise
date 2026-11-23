@@ -1,0 +1,45 @@
+{
+  "scope": "Three tuning regressions, not held-out accuracy",
+  "results": [
+    {
+      "id": "wikipedia-Black_hole",
+      "expected_source_verified": true,
+      "coverage": 100.0,
+      "source_windows": [
+        [
+          "https://en.wikipedia.org/wiki/Black_hole",
+          [
+            {
+              "start": 23304,
+              "end": 47227
+            }
+          ]
+        ]
+      ],
+      "normalization": "symmetric-text-v2"
+    },
+    {
+      "id": "wikipedia-Plate_tectonics",
+      "expected_source_verified": true,
+      "coverage": 100.0,
+      "source_windows": [
+        [
+          "https://en.wikipedia.org/wiki/Plate_tectonics",
+          [
+            {
+              "start": 23803,
+              "end": 47772
+            }
+          ]
+        ]
+      ],
+      "normalization": "symmetric-text-v2"
+    },
+    {
+      "id": "wikipedia-India",
+      "expected_source_verified": true,
+      "coverage": 100.0,
+      "normalization": "symmetric-text-v2"
+    }
+  ]
+}

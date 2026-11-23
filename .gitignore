@@ -1,0 +1,11 @@
+__pycache__/
+.venv/
+.superpowers/
+tmp/
+.env
+.env.*
+evaluation/private/
+.netlify/
+dist/
+node_modules/
+.deployment-secrets.json

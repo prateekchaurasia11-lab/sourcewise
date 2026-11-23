@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Sourcewise privacy and search coverage</title>
+    <link rel="stylesheet" href="/style.css" />
+  </head>
+  <body>
+    <main class="privacy-page">
+      <a href="/">Back to checker</a>
+      <h1>Privacy and search coverage</h1>
+      <p>
+        In the hosted version, Netlify serves the interface and the configured
+        Python backend receives your document, optional Tavily key and private
+        access code over HTTPS for processing. The local version processes the
+        document on your computer. Never enter a key or upload a document unless
+        you trust the backend named by your deployment.
+      </p>
+      <p>
+        Short excerpts from your document, rather than the full document file,
+        are sent to Tavily and enabled academic APIs to discover sources. Up to
+        20 excerpts are selected; short documents may fit entirely into an
+        excerpt. Provider requests can therefore disclose the text of short
+        submissions. Do not submit confidential material unless these transfers
+        are appropriate for you.
+      </p>
+      <p>
+        The application processes uploads and pasted text in memory. It does not
+        create a document repository, write submitted text to application logs,
+        or save uploaded documents to disk. Downloaded reports contain your
+        document and matching source evidence; you control those files. Browser
+        history, operating-system memory/swap and hosting infrastructure are
+        outside this application's deletion control.
+      </p>
+      <h2>Temporary response cache</h2>
+      <p>
+        Only allowlisted provider candidate fields are cached in this server
+        process: source URLs, titles, retrieved source text, abstracts, snippets
+        and provenance. Raw query echoes, your uploaded document and API keys
+        are not cached. Cache keys hash the query, provider, settings and
+        credential scope. Entries expire after five minutes, with a 16
+        MiB/128-entry cap. Provider text can itself reproduce submitted excerpts
+        when those excerpts appear online. Expired entries are removed on cache
+        access; process termination clears this memory. This cache is not shared
+        or durable and may offer little benefit on serverless hosts.
+      </p>
+      <h2>Provider retention</h2>
+      <p>
+        Local processing and cache expiry do not delete provider records.
+        Provider policies may permit query retention or use, and their terms can
+        change. No zero-retention promise is made. Tavily's public privacy
+        policy describes retention by purpose and account/legal requirements,
+        rather than a fixed API-query deletion deadline. Account-specific
+        contractual terms may differ.
+      </p>
+      <ul>
+        <li>
+          <a href="https://www.tavily.com/privacy"
+            >Tavily privacy and retention</a
+          >
+        </li>
+        <li>
+          <a href="https://foundation.wikimedia.org/wiki/Policy:Privacy_policy"
+            >Wikimedia privacy</a
+          >
+        </li>
+        <li>
+          <a href="https://openalex.org/OpenAlex_privacy_policy.pdf"
+            >OpenAlex privacy</a
+          >
+        </li>
+        <li>
+          <a href="https://www.crossref.org/privacy/">Crossref privacy</a>
+        </li>
+        <li>
+          <a href="https://info.arxiv.org/help/policies/privacy_policy.html"
+            >arXiv privacy</a
+          >
+        </li>
+        <li>
+          <a href="https://allenai.org/privacy-policy"
+            >Allen Institute / Semantic Scholar privacy</a
+          >
+        </li>
+        <li><a href="https://core.ac.uk/privacy">CORE privacy</a></li>
+      </ul>
+      <h2>What a score means</h2>
+      <p>
+        A low score does not prove originality. The score measures verified
+        contiguous text matches against the source text actually retrieved.
+        Snippets and metadata are unverified leads and do not count. An abstract
+        match covers only the abstract. Search indexes and cached source text
+        can be incomplete or outdated. A source that is blocked, timed out or
+        inaccessible has not been checked.
+      </p>
+      <p>
+        Quotation and bibliography detection is approximate. Exclusion controls
+        change score accounting while preserving evidence; matching a properly
+        cited quotation is not a plagiarism verdict. The application does not
+        classify paraphrases or AI authorship.
+      </p>
+    </main>
+  </body>
+</html>

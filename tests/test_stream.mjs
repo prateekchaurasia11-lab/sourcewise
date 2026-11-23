@@ -1,0 +1,13 @@
+import {readFile} from 'node:fs/promises';
+import assert from 'node:assert/strict';
+const code=await readFile(new URL('../static/stream.js',import.meta.url),'utf8');
+const {readEvents}=await import('data:text/javascript;base64,'+Buffer.from(code).toString('base64'));
+const events=[{type:'progress',data:{message:'हिन्दी progress'}},{type:'result',data:{coverage:25}}];
+const bytes=new TextEncoder().encode(events.map(e=>JSON.stringify(e)).join('\n')+'\n');
+const response=()=>new Response(new ReadableStream({start(c){for(let i=0;i<bytes.length;i+=3)c.enqueue(bytes.slice(i,i+3));c.close();}}),{headers:{'Content-Type':'application/x-ndjson'}});
+let messages=[];
+assert.equal((await readEvents(response(),e=>messages.push(e.message))).coverage,25);
+assert.deepEqual(messages,['हिन्दी progress']);
+await assert.rejects(readEvents(new Response('{"type":"progress","data":{}}\n',{headers:{'Content-Type':'application/x-ndjson'}}),()=>{}),/complete result/);
+await assert.rejects(readEvents(new Response('{"type":"error","data":{"error":"Quota","search":{"partial":true}}}\n',{headers:{'Content-Type':'application/x-ndjson'}}),()=>{}),e=>e.message==='Quota'&&e.search.partial);
+console.log('Streaming checks passed: split UTF-8, progress, result, truncation and structured errors.');

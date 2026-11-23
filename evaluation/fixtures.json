@@ -1,0 +1,202 @@
+[
+  {
+    "id": "wikipedia-Scramjet",
+    "category": "wikipedia",
+    "label": "copied",
+    "source_url": "https://en.wikipedia.org/wiki/Scramjet",
+    "source_title": "Scramjet - Wikipedia",
+    "text": "The operating regime and design of the scramjet results in great practical and technical challenges in their implementation.",
+    "provenance": "Short attributed benchmark quotation; provider-retrieved convenience sample",
+    "retrieved_at": "2026-11-23T12:21:46.916092+00:00"
+  },
+  {
+    "id": "wikipedia-Photosynthesis",
+    "category": "wikipedia",
+    "label": "copied",
+    "source_url": "https://en.wikipedia.org/wiki/Photosynthesis",
+    "source_title": "Photosynthesis - Wikipedia",
+    "text": "Composite image showing the global distribution of photosynthesis, including both oceanic phytoplankton and terrestrial vegetation.",
+    "provenance": "Short attributed benchmark quotation; provider-retrieved convenience sample",
+    "retrieved_at": "2026-11-23T12:21:49.910395+00:00"
+  },
+  {
+    "id": "wikipedia-Black_hole",
+    "category": "wikipedia",
+    "label": "copied",
+    "source_url": "https://en.wikipedia.org/wiki/Black_hole",
+    "source_title": "Black hole",
+    "text": "Objects whose gravitational fields are too strong for light to escape were first considered in the 18th century.",
+    "provenance": "Short attributed benchmark quotation; provider-retrieved convenience sample",
+    "retrieved_at": "2026-11-23T12:21:50.852685+00:00"
+  },
+  {
+    "id": "wikipedia-Quantum_computing",
+    "category": "wikipedia",
+    "label": "copied",
+    "source_url": "https://en.wikipedia.org/wiki/Quantum_computing",
+    "source_title": "Quantum computing - Wikipedia",
+    "text": "For example, a large-scale quantum computer could break widely used encryption schemes and aid physicists in performing physical simulations.",
+    "provenance": "Short attributed benchmark quotation; provider-retrieved convenience sample",
+    "retrieved_at": "2026-11-23T12:21:53.774242+00:00"
+  },
+  {
+    "id": "wikipedia-Plate_tectonics",
+    "category": "wikipedia",
+    "label": "copied",
+    "source_url": "https://en.wikipedia.org/wiki/Plate_tectonics",
+    "source_title": "Plate tectonics - Wikipedia",
+    "text": "Tectonic plates are composed of the oceanic lithosphere and the thicker continental lithosphere, each topped by its own kind of crust.",
+    "provenance": "Short attributed benchmark quotation; provider-retrieved convenience sample",
+    "retrieved_at": "2026-11-23T12:21:57.679817+00:00"
+  },
+  {
+    "id": "wikipedia-Machine_learning",
+    "category": "wikipedia",
+    "label": "copied",
+    "source_url": "https://en.wikipedia.org/wiki/Machine_learning",
+    "source_title": "Machine learning - Wikipedia",
+    "text": "From a theoretical viewpoint, probably approximately correct learning provides a mathematical and statistical framework for describing machine learning.",
+    "provenance": "Short attributed benchmark quotation; provider-retrieved convenience sample",
+    "retrieved_at": "2026-11-23T12:22:00.666116+00:00"
+  },
+  {
+    "id": "wikipedia-Water_cycle",
+    "category": "wikipedia",
+    "label": "copied",
+    "source_url": "https://en.wikipedia.org/wiki/Water_cycle",
+    "source_title": "Water cycle - Wikipedia",
+    "text": "There are several ways in which this is accomplished, one of the first ways is through evaporation where the energy from the sun heats",
+    "provenance": "Short attributed benchmark quotation; provider-retrieved convenience sample",
+    "retrieved_at": "2026-11-23T12:22:01.610720+00:00"
+  },
+  {
+    "category": "wikipedia",
+    "source_url": "https://en.wikipedia.org/wiki/India",
+    "id": "wikipedia-India",
+    "label": "copied",
+    "text": "India, officially the Republic of India, is a country in South Asia.",
+    "source_title": "India - Wikipedia",
+    "provenance": "Short attributed quotation independently checked against Wikipedia article lead",
+    "retrieved_at": "2026-11-23"
+  },
+  {
+    "id": "arxiv-1706.03762",
+    "category": "arxiv",
+    "label": "copied",
+    "source_url": "https://arxiv.org/abs/1706.03762",
+    "source_title": "[1706.03762] Attention Is All You Need",
+    "text": "The dominant sequence transduction models are based on complex recurrent or convolutional neural networks in an encoder-decoder configuration.",
+    "provenance": "Short attributed benchmark quotation; provider-retrieved convenience sample",
+    "retrieved_at": "2026-11-23T12:22:06.315094+00:00"
+  },
+  {
+    "id": "arxiv-1512.03385",
+    "category": "arxiv",
+    "label": "copied",
+    "source_url": "https://arxiv.org/abs/1512.03385",
+    "source_title": "[1512.03385] Deep Residual Learning for Image Recognition",
+    "text": "We present a residual learning framework to ease the training of networks that are substantially deeper than those used previously.",
+    "provenance": "Short attributed benchmark quotation; provider-retrieved convenience sample",
+    "retrieved_at": "2026-11-23T12:22:07.486771+00:00"
+  },
+  {
+    "id": "arxiv-1406.2661",
+    "category": "arxiv",
+    "label": "copied",
+    "source_url": "https://arxiv.org/abs/1406.2661",
+    "source_title": "[1406.2661] Generative Adversarial Networks",
+    "text": "We propose a new framework for estimating generative models via an adversarial process, in which we simultaneously train two models: a generative model",
+    "provenance": "Short attributed benchmark quotation; provider-retrieved convenience sample",
+    "retrieved_at": "2026-11-23T12:22:15.511523+00:00"
+  },
+  {
+    "id": "arxiv-1810.04805",
+    "category": "arxiv",
+    "label": "copied",
+    "source_url": "https://arxiv.org/abs/1810.04805",
+    "source_title": "[1810.04805] BERT: Pre-training of Deep Bidirectional Transformers for Language Understanding",
+    "text": "We introduce a new language representation model called BERT, which stands for Bidirectional Encoder Representations from Transformers.",
+    "provenance": "Short attributed benchmark quotation; provider-retrieved convenience sample",
+    "retrieved_at": "2026-11-23T12:22:18.716980+00:00"
+  },
+  {
+    "id": "arxiv-2005.14165",
+    "category": "arxiv",
+    "label": "copied",
+    "source_url": "https://arxiv.org/abs/2005.14165",
+    "source_title": "[2005.14165] Language Models are Few-Shot Learners",
+    "text": "Recent work has demonstrated substantial gains on many NLP tasks and benchmarks by pre-training on a large corpus of text followed by fine-tuning",
+    "provenance": "Short attributed benchmark quotation; provider-retrieved convenience sample",
+    "retrieved_at": "2026-11-23T12:22:20.386605+00:00"
+  },
+  {
+    "id": "arxiv-1312.6114",
+    "category": "arxiv",
+    "label": "copied",
+    "source_url": "https://arxiv.org/abs/1312.6114",
+    "source_title": "[1312.6114] Auto-Encoding Variational Bayes",
+    "text": "How can we perform efficient inference and learning in directed probabilistic models, in the presence of continuous latent variables with intractable posterior distributions,",
+    "provenance": "Short attributed benchmark quotation; provider-retrieved convenience sample",
+    "retrieved_at": "2026-11-23T12:22:23.545212+00:00"
+  },
+  {
+    "id": "blog-bert-101",
+    "category": "blog",
+    "label": "copied",
+    "source_url": "https://huggingface.co/blog/bert-101",
+    "source_title": "BERT 101 - State Of The Art NLP Model Explained",
+    "text": "BERT, short for Bidirectional Encoder Representations from Transformers, is a Machine Learning (ML) model for natural language processing.",
+    "provenance": "Short attributed benchmark quotation; provider-retrieved convenience sample",
+    "retrieved_at": "2026-11-23T12:22:24.725914+00:00"
+  },
+  {
+    "id": "blog-rlhf",
+    "category": "blog",
+    "label": "copied",
+    "source_url": "https://huggingface.co/blog/rlhf",
+    "source_title": "Illustrating Reinforcement Learning from Human Feedback (RLHF)",
+    "text": "Language models have shown impressive capabilities in the past few years by generating diverse and compelling text from human input prompts.",
+    "provenance": "Short attributed benchmark quotation; provider-retrieved convenience sample",
+    "retrieved_at": "2026-11-23T12:22:30.371714+00:00"
+  },
+  {
+    "id": "blog-lora",
+    "category": "blog",
+    "label": "copied",
+    "source_url": "https://huggingface.co/blog/lora",
+    "source_title": "Using LoRA for Efficient Stable Diffusion Fine-Tuning",
+    "text": "LoRA: Low-Rank Adaptation of Large Language Models is a novel technique introduced by Microsoft researchers to deal with the problem of fine-tuning large-language models.",
+    "provenance": "Short attributed benchmark quotation; provider-retrieved convenience sample",
+    "retrieved_at": "2026-11-23T12:22:28.293261+00:00"
+  },
+  {
+    "id": "blog-peft",
+    "category": "blog",
+    "label": "copied",
+    "source_url": "https://huggingface.co/blog/peft",
+    "source_title": "Parameter-Efficient Fine-Tuning using 🤗 PEFT",
+    "text": "Large Language Models (LLMs) based on the transformer architecture, like GPT, T5, and BERT have achieved state-of-the-art results in various Natural Language Processing (NLP)",
+    "provenance": "Short attributed benchmark quotation; provider-retrieved convenience sample",
+    "retrieved_at": "2026-11-23T12:22:29.751394+00:00"
+  },
+  {
+    "id": "blog-annotated-diffusion",
+    "category": "blog",
+    "label": "copied",
+    "source_url": "https://huggingface.co/blog/annotated-diffusion",
+    "source_title": "The Annotated Diffusion Model",
+    "text": "In this blog post, we'll take a deeper look into Denoising Diffusion Probabilistic Models (also known as DDPMs, diffusion models, score-based generative models or",
+    "provenance": "Short attributed benchmark quotation; provider-retrieved convenience sample",
+    "retrieved_at": "2026-11-23T12:22:33.648153+00:00"
+  },
+  {
+    "id": "blog-how-to-generate",
+    "category": "blog",
+    "label": "copied",
+    "source_url": "https://huggingface.co/blog/how-to-generate",
+    "source_title": "How to generate text: using different decoding methods for language generation with Transformers",
+    "text": "In recent years, there has been an increasing interest in open-ended language generation thanks to the rise of large transformer-based language models trained on",
+    "provenance": "Short attributed benchmark quotation; provider-retrieved convenience sample",
+    "retrieved_at": "2026-11-23T12:22:35.282121+00:00"
+  }
+]

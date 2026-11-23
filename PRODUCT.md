@@ -1,0 +1,3 @@
+# Web similarity checking application
+
+Standalone local Python application: upload PDF/DOCX/TXT or paste text; discover candidates with Tavily and live academic APIs; verify contiguous text locally. No corpus database or stored submissions. Full-page, abstract, metadata and snippet scopes are distinct. Quotes and references remain visible, with optional score exclusions. Show sources checked, unverified leads, blocked/timed-out requests and partial coverage. Short excerpts leave the application; provider-only process-local caching does not promise serverless savings or provider deletion. User explicitly approved this scope on 2026-11-23.

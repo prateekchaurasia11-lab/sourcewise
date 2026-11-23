@@ -1,0 +1,12 @@
+{
+  "name": "sourcewise",
+  "version": "1.3.0",
+  "private": true,
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "test": "node tests/test_report.mjs && node tests/test_stream.mjs && node tests/test_api_client.mjs"
+  },
+  "engines": {
+    "node": ">=22"
+  }
+}
