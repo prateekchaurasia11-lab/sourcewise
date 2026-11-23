@@ -1,4 +1,4 @@
-"""Loopback-only document comparison application. Run: python app.py."""
+"""Document checker: loopback by default, opt-in authenticated hosting. Run: python app.py."""
 import argparse
 from email import policy
 from email.parser import BytesParser
@@ -79,6 +79,8 @@ class Handler(BaseHTTPRequestHandler):
         self.end_headers()
 
     def do_GET(self):
+        if self.path == '/health' and self.server.public:
+            return self.send_data(200, {'status': 'ok'})
         if not self.allowed():
             return self.send_data(403, {'error': 'Open this app using its local address.'})
         if self.path == '/health':

@@ -144,7 +144,7 @@
                   60-second processing budget. Leave pay-as-you-go off.
                 </p>
               </section>
-              <button id="analyze" class="primary" type="submit">
+              <button id="analyze" class="primary" type="submit" disabled>
                 Check similarity <span aria-hidden="true">→</span>
               </button>
             </fieldset>
@@ -152,7 +152,7 @@
           <button class="example" id="example" type="button">
             Load sample text
           </button>
-          <p class="privacy">
+          <p id="privacy-summary" class="privacy">
             Short excerpts, not the full document, are sent to Tavily and
             enabled academic APIs. This app does not save uploaded documents.
             Provider responses may be cached briefly in memory.

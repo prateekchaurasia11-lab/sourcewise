@@ -1,6 +1,6 @@
 import { highlightSegments, htmlReport } from "./report.js";
 import { readEvents } from "./stream.js";
-import { apiRequest, deploymentConfig } from "./api-client.js";
+import { apiRequest, deploymentConfig, backendConfig } from "./api-client.js";
 const $ = (id) => document.getElementById(id);
 let report = null,
   selectedSource = null;
@@ -301,9 +301,9 @@ $("example").addEventListener("click", () => {
   $("status").textContent =
     "Sample text loaded. Check against live web and academic sources.";
 });
-apiRequest("/api/config")
-  .then((r) => r.json())
+backendConfig()
   .then((config) => {
+    $("analyze").disabled = false;
     $("access-section").hidden = !config.auth_required;
     if (config.auth_required) {
       $("key-status").textContent =
@@ -324,6 +324,23 @@ apiRequest("/api/config")
     $("error").hidden = false;
     $("analyze").disabled = true;
   });
-deploymentConfig().then((config) => {
-  if (config.hosted) $("workspace-label").textContent = "Private workspace";
-});
+deploymentConfig()
+  .then((config) => {
+    if (config.hosted) {
+      $("workspace-label").textContent = "Private workspace";
+      const link = text("a", "Privacy and provider retention");
+      link.href = "/privacy";
+      link.target = "_blank";
+      link.rel = "noopener";
+      const host = config.backend
+        ? new URL(config.backend).hostname
+        : "not connected";
+      $("privacy-summary").replaceChildren(
+        document.createTextNode(
+          `Hosted mode: your full document, access code and optional Tavily key go to the Python backend (${host}) over HTTPS. Short excerpts then go to search APIs. `,
+        ),
+        link,
+      );
+    }
+  })
+  .catch(() => {});

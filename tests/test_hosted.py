@@ -46,6 +46,7 @@ class HostedTests(unittest.TestCase):
         self.assertNotIn(b'a-private-test', body)
         self.assertEqual(self.request(origin='https://evil.example')[0], 403)
         self.assertEqual(self.request('OPTIONS', '/api/analyze')[0], 204)
+        self.assertEqual(self.request('GET', '/health', origin='https://health-check.example')[0], 200)
 
     @patch('app.check_web', return_value={'coverage': 0})
     def test_hosted_scan_does_not_use_server_provider_key(self, check):
