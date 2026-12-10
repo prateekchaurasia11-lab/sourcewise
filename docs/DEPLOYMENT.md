@@ -3,6 +3,10 @@
 Repository: https://github.com/prateekchaurasia11-lab/sourcewise (private).
 Frontend: https://sourcewise-prateekworks11.netlify.app .
 
+Backend: https://sourcewise-api-9g44.onrender.com . The existing service is managed directly in Render's dashboard, on the free plan in Singapore. `render.yaml` is a template for a new installation; do not apply it to create a duplicate service.
+
+The private access code is saved locally in the Git-ignored `.deployment-secrets.json` file under `SOURCEWISE_ACCESS_TOKEN`. Enter it in the frontend's backend access-code field. Do not publish or commit it. Use your own optional Tavily key for general web discovery.
+
 The frontend is deployed separately from the Python scanner. If SOURCEWISE_API_URL is not configured at build time, it explicitly says backend setup is incomplete and disables scanning. A static deployment by itself is not a working deployed scanner.
 
 ## Python backend on Render's free plan

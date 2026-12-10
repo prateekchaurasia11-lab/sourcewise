@@ -4,3 +4,4 @@
 
 [build.environment]
   NODE_VERSION = "22"
+  SOURCEWISE_API_URL = "https://sourcewise-api-9g44.onrender.com"
