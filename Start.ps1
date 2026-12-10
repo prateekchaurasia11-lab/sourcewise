@@ -1,7 +1,11 @@
 $ErrorActionPreference = 'Stop'
 Set-Location -LiteralPath $PSScriptRoot
-$bundledPython = 'C:\Program Files\WindowsApps\OpenAI.CodexPrimaryRuntime.v26-1119-907-0_26.1119.907.0_x64__3k8sg7r9htsxt\dependencies\python\python.exe'
-if (Test-Path -LiteralPath $bundledPython) {
+$bundledPython = Get-AppxPackage '*CodexPrimaryRuntime*' -ErrorAction SilentlyContinue |
+    Sort-Object { [version]$_.Version } -Descending |
+    ForEach-Object { Join-Path $_.InstallLocation 'dependencies/python/python.exe' } |
+    Where-Object { Test-Path -LiteralPath $_ } |
+    Select-Object -First 1
+if ($bundledPython) {
     & $bundledPython app.py
 } else {
     python app.py
