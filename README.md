@@ -1,12 +1,71 @@
-# Sourcewise live similarity checker
+<div align="center">
 
-Deployment: private GitHub repository and Netlify frontend with a separately hosted Python backend. See [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md). `npm run build` creates only static assets; it does not run Python. The hosted UI explicitly disables scanning until its backend URL is configured.
+# Sourcewise
 
-Project: C:\Users\Prateek\Downloads\turnitin. Upload PDF/DOCX/TXT or paste text; discover web/academic candidates, verify exact matching passages locally, and inspect sources and coverage. No corpus database and no stored submissions. A low score does not prove originality.
+**Find matching passages. Inspect the sources. Understand the coverage.**
+
+![Project status](https://img.shields.io/badge/status-Similarity--checking%20demo-7c3aed?style=flat-square)
+![Technology](https://img.shields.io/badge/built_with-Python%20%2B%20JavaScript-334155?style=flat-square)
+
+[Explore the code](https://github.com/prateekchaurasia11-lab/sourcewise) · [Future plans](#future-plans) · [About me](#about-me)
+
+</div>
+
+---
+
+## About the project
+
+Sourcewise accepts pasted text or PDF, DOCX, and TXT documents, discovers potential web and academic sources, and verifies contiguous matching passages locally. Reports distinguish checked text from snippets, metadata, inaccessible sources, and incomplete coverage.
+
+The matching engine checks normalized exact passages. It does not currently detect semantic paraphrases, determine authorship, or prove originality.
+
+[Public demo](https://sourcewise-prateekworks11.netlify.app) · [Deployment guide](docs/DEPLOYMENT.md) · [Evaluation notes](evaluation/README.md) · [Provider notes](docs/provider-notes.md)
+
+The deployment guide describes a shared preview limit of six scan attempts per hour, one active scan at a time, and optional visitor-supplied Tavily keys for general web discovery.
+
+## How evidence becomes a report
+
+```mermaid
+flowchart LR
+    A[Paste text or upload a document] --> B[Extract text and select excerpts]
+    B --> C[Web and academic discovery]
+    C --> D[Obtain readable source text]
+    D --> E[Verify matching passages locally]
+    E --> F[Coverage report and source evidence]
+```
+
+## Future plans
+
+Proposed priorities that respect the current evaluation boundaries:
+
+- [ ] Run the frozen held-out evaluation after verifying its lock and retrieval protocol.
+- [ ] Improve source retrieval and document which evidence scopes each provider supports.
+- [ ] Expand independent evaluation across document types and retrieval failures.
+- [ ] Improve explanations of partial coverage and unavailable sources.
+- [ ] Consider a second discovery provider only when an authorized key is available.
+- [ ] Investigate paraphrase detection as a separate evaluated feature, without mixing it into exact-match coverage.
+
+## Long-term aim
+
+Give writers and reviewers understandable evidence about where text matches available sources. Success means useful source discovery, reproducible evaluation, and clear limits on what was actually checked.
+
+## About me
+
+I'm **Prateek Chaurasiya**, a B.Tech Information Technology student at **HBTU Kanpur** and a full-stack developer working with React, Next.js, REST APIs, Supabase, AWS, and practical AI workflows. I enjoy turning project ideas into useful web experiences and learning through implementation.
+
+[GitHub](https://github.com/prateekchaurasia11-lab) · [Portfolio source](https://github.com/prateekchaurasia11-lab/portfolio) · [LinkedIn](https://www.linkedin.com/in/prateek-chaurasiya-5b113b20b)
+
+---
+
+## Usage, evidence, and technical details
+
+Deployment: Netlify frontend with a separately hosted Python backend. The current public-demo setup is described in [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md). `npm run build` creates only static assets; scanning requires the configured backend.
+
+Upload PDF/DOCX/TXT or paste text; discover web/academic candidates, verify exact matching passages locally, and inspect sources and coverage. No corpus database and no stored submissions. A low score does not prove originality.
 
 ## Run locally
 
-Requires Python 3.11+ and pypdf. `python -m pip install -r requirements.txt`, then `python app.py`. Start.ps1 also uses the installed Codex Python when available. Default address: http://127.0.0.1:8765 . The upgraded preview currently runs separately at http://127.0.0.1:8766 ; use `python app.py --port 8766` to choose that port. The original open app was preserved.
+Requires Python 3.11+ and pypdf. `python -m pip install -r requirements.txt`, then `python app.py`. Start.ps1 also uses the installed Codex Python when available. Default address: http://127.0.0.1:8765 . Use `python app.py --port 8766` to choose another port.
 
 This is a loopback-only stdlib server, one scan at a time. It is not a Vercel deployment. A production/serverless adapter must support request streaming, an execution duration above the processing budget, authentication, upload limits and provider secrets. Platform or proxy timeouts can end a stream; the UI rejects a stream with no final result.
 
