@@ -34,6 +34,14 @@ If automation is preferred, configure RENDER_API_KEY locally for the deployment 
 
 `npm run build` builds the Netlify frontend. Set SOURCEWISE_API_URL to an HTTPS backend origin to connect it. No npm dependencies are required.
 
+For a CLI publish, build the connected assets first, then deploy that exact output, including its generated CSP headers:
+
+```powershell
+$env:SOURCEWISE_API_URL = 'https://sourcewise-api-9g44.onrender.com'
+npm run build
+netlify deploy --prod --no-build --dir dist --site cd09bf4e-6b16-4b39-9473-bebe18943a64
+```
+
 `python -m unittest discover -s tests -q`
 
 `npm test`
