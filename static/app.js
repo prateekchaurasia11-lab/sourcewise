@@ -309,6 +309,11 @@ backendConfig()
       $("key-status").textContent =
         "Private hosted backend. Enter its access code; your own Tavily API key is optional for academic-only checks.";
     }
+    if (config.demo) {
+      $("workspace-label").textContent = "Public demo";
+      $("key-status").textContent =
+        "Public demo: no sign-in needed. Six scan attempts per hour are shared by all visitors. Add your own Tavily key for web search, or use academic-only checks without one.";
+    }
     if (config.key_configured) {
       $("key-status").textContent =
         config.auth_mode === "oauth"
@@ -327,7 +332,8 @@ backendConfig()
 deploymentConfig()
   .then((config) => {
     if (config.hosted) {
-      $("workspace-label").textContent = "Private workspace";
+      if ($("workspace-label").textContent === "Local workspace")
+        $("workspace-label").textContent = "Hosted workspace";
       const link = text("a", "Privacy and provider retention");
       link.href = "/privacy";
       link.target = "_blank";
@@ -337,7 +343,7 @@ deploymentConfig()
         : "not connected";
       $("privacy-summary").replaceChildren(
         document.createTextNode(
-          `Hosted mode: your full document, access code and optional Tavily key go to the Python backend (${host}) over HTTPS. Short excerpts then go to search APIs. `,
+          `Hosted mode: your full document and optional Tavily key go to the Python backend (${host}) over HTTPS. Private deployments also send the access code you enter. Short excerpts then go to search APIs. `,
         ),
         link,
       );

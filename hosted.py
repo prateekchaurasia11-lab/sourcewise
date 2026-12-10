@@ -27,11 +27,12 @@ class RateLimiter:
 
 def configure(server):
     server.public = os.environ.get('SOURCEWISE_PUBLIC') == '1'
+    server.demo = server.public and os.environ.get('SOURCEWISE_DEMO') == '1'
     server.access_token = os.environ.get('SOURCEWISE_ACCESS_TOKEN', '') if server.public else ''
     server.allowed_origins = {value.strip().rstrip('/') for value in os.environ.get('SOURCEWISE_ALLOWED_ORIGINS', '').split(',') if value.strip()} if server.public else set()
     server.allowed_hosts = {value.strip().lower() for value in os.environ.get('SOURCEWISE_ALLOWED_HOSTS', '').split(',') if value.strip()} if server.public else set()
     if server.public:
-        if len(server.access_token) < 24:
+        if not server.demo and len(server.access_token) < 24:
             raise ValueError('Hosted mode requires SOURCEWISE_ACCESS_TOKEN with at least 24 characters.')
         if not server.allowed_origins or any(urlsplit(value).scheme != 'https' or not urlsplit(value).netloc for value in server.allowed_origins):
             raise ValueError('Hosted mode requires explicit HTTPS SOURCEWISE_ALLOWED_ORIGINS.')
@@ -43,7 +44,7 @@ def configure(server):
 
 
 def authenticated(handler):
-    if not handler.server.public:
+    if not handler.server.public or handler.server.demo:
         return True
     supplied = handler.headers.get('Authorization', '')
     return hmac.compare_digest(supplied.encode(), ('Bearer ' + handler.server.access_token).encode())

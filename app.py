@@ -1,4 +1,4 @@
-"""Document checker: loopback by default, opt-in authenticated hosting. Run: python app.py."""
+"""Document checker: loopback by default, opt-in private or public demo hosting. Run: python app.py."""
 import argparse
 from email import policy
 from email.parser import BytesParser
@@ -87,7 +87,7 @@ class Handler(BaseHTTPRequestHandler):
             return self.send_data(200, {'status': 'ok'})
         if self.path == '/api/config':
             auth_mode=None if self.server.public else 'api_key' if os.environ.get('TAVILY_API_KEY') else 'oauth' if read_oauth_token() else None
-            return self.send_data(200, {'provider': 'Tavily', 'key_configured': bool(auth_mode), 'auth_mode':auth_mode, 'max_queries': 20, 'academic':True, 'budget_seconds':60, 'auth_required':self.server.public})
+            return self.send_data(200, {'provider': 'Tavily', 'key_configured': bool(auth_mode), 'auth_mode':auth_mode, 'max_queries': 20, 'academic':True, 'budget_seconds':60, 'auth_required':self.server.public and not self.server.demo, 'demo':self.server.demo})
         asset = ASSETS.get(urlsplit(self.path).path)
         if not asset:
             return self.send_data(404, {'error': 'Not found.'})
@@ -101,7 +101,7 @@ class Handler(BaseHTTPRequestHandler):
         if not authenticated(self):
             return self.send_data(401, {'error': 'Enter the private access code to scan.'})
         if self.server.public and not self.server.scan_limiter.allow():
-            return self.send_data(429, {'error': 'This private backend allows six scan attempts per hour. Try later.'})
+            return self.send_data(429, {'error': 'This hosted backend allows six scan attempts per hour, shared by all visitors. Try later.'})
         length = self.headers.get('Content-Length', '')
         if len(self.headers.get_all('Content-Length', [])) != 1 or not length.isdigit() or self.headers.get('Transfer-Encoding'):
             return self.send_data(400, {'error': 'A single valid Content-Length is required.'})
